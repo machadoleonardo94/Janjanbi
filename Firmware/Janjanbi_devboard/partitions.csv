@@ -1,0 +1,13 @@
+# Janjanbi_devboard - 4 MB flash, OTA retained.
+# Enlarges both OTA app slots from 1280 KB to 1472 KB so the I2S audio service fits,
+# funded by shrinking LittleFS from 1408 KB to 1088 KB.
+# ~1088 KB of LittleFS still holds ~3 minutes of 48 kbps mono MP3, or ~95 s of
+# 22.05 kHz IMA ADPCM, which is ample for short sound samples.
+# NOTE: changing this table moves partition offsets. Erase the flash (esptool
+# erase_flash, or 'pio run -t erase') once before flashing this layout.
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x5000,
+otadata,  data, ota,     0xe000,   0x2000,
+app0,     app,  ota_0,   0x10000,  0x170000,
+app1,     app,  ota_1,   0x180000, 0x170000,
+spiffs,   data, spiffs,  0x2f0000, 0x110000,
