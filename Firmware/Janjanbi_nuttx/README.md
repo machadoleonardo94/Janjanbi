@@ -1,8 +1,11 @@
 # Janjanbi firmware on NuttX
 
 Decided on 2026-12-26: this board runs Apache NuttX. `../Janjanbi_devboard/` (Arduino) stays unchanged as a reference.
-Status, 2026-12-26: milestones 1 and 2 are written. **Never built with NuttX and never run on a board.**
-The logic tests pass on simulated RISC-V. The board and app files compile against stand-in headers, which only catches typing mistakes.
+Status, 2026-12-26: milestones 1 and 2 are written and build with NuttX 13.1.1 (about 282 KB). **Never run on a board.**
+
+## Build on GitHub
+Every push that changes this folder is built by `.github/workflows/nuttx.yml`. Open the run under Actions and download
+`janjanbi-nuttx`. It holds `nuttx.bin`, which is written to flash address 0x0.
 
 ## Build, on Linux (x86-64)
 Copy this folder to a path without spaces. Allow about 30 GB of disk (estimate) and an internet connection.
