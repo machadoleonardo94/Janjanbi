@@ -1,0 +1,50 @@
+name: NuttX firmware
+
+on:
+  push:
+    paths:
+      - Firmware/Janjanbi_nuttx/**
+      - .github/workflows/nuttx.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+        working-directory: Firmware/Janjanbi_nuttx
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: ./build.sh 2>&1 | tee build.log
+
+      # Annotations can be read without signing in; full logs cannot.
+      - name: Show the errors
+        if: failure()
+        run: |
+          clean() { tr -d '\r' | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}'; }
+          echo "::error title=Errors::$(grep -nE 'error:|Error |undefined reference|No such file|Not applied|Still on|failed|No rule' build.log | head -25 | clean)"
+          echo "::error title=Last lines::$(tail -25 build.log | clean)"
+
+      - name: Size
+        run: |
+          size=$(stat -c %s work/nuttx/nuttx.bin)
+          echo "::notice title=Firmware size::$size bytes"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: janjanbi-nuttx
+          path: |
+            Firmware/Janjanbi_nuttx/work/nuttx/nuttx.bin
+            Firmware/Janjanbi_nuttx/work/nuttx/nuttx
+            Firmware/Janjanbi_nuttx/work/nuttx/.config
+          include-hidden-files: true
+          if-no-files-found: error

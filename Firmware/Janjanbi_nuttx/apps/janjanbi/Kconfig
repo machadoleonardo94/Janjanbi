@@ -1,0 +1,6 @@
+config JANJANBI_APP
+	bool "Janjanbi application"
+	default n
+	depends on DEV_GPIO && ADC && WS2812 && SYSTEM_NSH
+	---help---
+		Power button, battery and strip control for the Janjanbi board.

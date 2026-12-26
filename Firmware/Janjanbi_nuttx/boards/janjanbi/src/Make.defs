@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+
+include $(TOPDIR)/Make.defs
+
+CSRCS = janjanbi_boot.c janjanbi_bringup.c janjanbi_gpio.c janjanbi_reset.c
+
+DEPPATH += --dep-path board
+VPATH += :board
+CFLAGS += ${INCDIR_PREFIX}$(TOPDIR)$(DELIM)arch$(DELIM)$(CONFIG_ARCH)$(DELIM)src$(DELIM)board$(DELIM)board

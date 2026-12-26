@@ -1,0 +1,3 @@
+ifneq ($(CONFIG_JANJANBI_APP),)
+CONFIGURED_APPS += $(APPDIR)/external
+endif

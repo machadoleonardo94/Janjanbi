@@ -1,0 +1,8 @@
+work/
+# NuttX builds the app in place
+*.o
+.built
+.depend
+.kconfig
+Make.dep
+build.log
