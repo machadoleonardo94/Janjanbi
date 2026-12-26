@@ -11,10 +11,10 @@ GCC_SHA=52545afb900200fbf65fe05f7ce7090b8a42c64091f4f5d43cae6bb68ea2434a
 
 case $ROOT in *" "*) echo "Move this folder to a path without spaces."; exit 1;; esac
 [ "$(uname -sm)" = "Linux x86_64" ] || { echo "This script needs Linux on x86-64."; exit 1; }
-for t in git curl make cc python3 xxd; do command -v $t >/dev/null || missing=1; done
+for t in git curl make cc python3 xxd kconfig-tweak; do command -v $t >/dev/null || missing=1; done
 if [ -n "${missing:-}" ] || ! python3 -c 'import ensurepip' 2>/dev/null; then
   echo "Install the basics first, then run this again:"
-  echo "  sudo apt install build-essential git curl python3-venv xxd"
+  echo "  sudo apt install build-essential git curl python3-venv xxd kconfig-frontends"
   exit 1
 fi
 
@@ -37,7 +37,7 @@ fi
 
 if [ ! -f work/venv/ready ]; then
   python3 -m venv work/venv
-  work/venv/bin/pip install 'esptool==4.8.1' kconfiglib
+  work/venv/bin/pip install -q 'esptool==4.8.1' kconfiglib
   touch work/venv/ready
 fi
 export PATH=$ROOT/work/venv/bin:$ROOT/work/$GCC/bin:$PATH

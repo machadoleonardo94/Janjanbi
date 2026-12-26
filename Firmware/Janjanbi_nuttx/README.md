@@ -7,7 +7,7 @@ The logic tests pass on simulated RISC-V. The board and app files compile agains
 ## Build, on Linux (x86-64)
 Copy this folder to a path without spaces. Allow about 30 GB of disk (estimate) and an internet connection.
 
-    sudo apt install build-essential git curl python3-venv xxd
+    sudo apt install build-essential git curl python3-venv xxd kconfig-frontends
     ./build.sh
     ./build.sh flash /dev/ttyACM0
 
