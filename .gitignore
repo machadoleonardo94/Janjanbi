@@ -3,3 +3,7 @@ Hardware/Janjanbi/Janjanbi-backups/
 Hardware/Janjanbi_layout/
 Hardware/Janjanbi_merged/
 Hardware/Janjanbi_button_fix/
+# KiCad automatic backups
+*-backups/
+# Solver output, rebuilt by Hardware/Solar_sword/fea.py
+Hardware/Solar_sword/fea/
